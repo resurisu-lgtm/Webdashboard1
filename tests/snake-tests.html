@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake Logic Checks</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        margin: 24px;
+        line-height: 1.5;
+      }
+
+      .pass {
+        color: #1d6b32;
+      }
+
+      .fail {
+        color: #a7281f;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Snake Logic Checks</h1>
+    <ul id="results"></ul>
+
+    <script type="module">
+      import {
+        createInitialState,
+        getRandomFreeCell,
+        queueDirection,
+        tick,
+      } from "../src/snake.js";
+
+      const results = document.querySelector("#results");
+
+      function addResult(name, passed, details = "") {
+        const item = document.createElement("li");
+        item.className = passed ? "pass" : "fail";
+        item.textContent = `${passed ? "PASS" : "FAIL"}: ${name}${details ? ` - ${details}` : ""}`;
+        results.appendChild(item);
+      }
+
+      function assert(name, condition, details = "") {
+        addResult(name, Boolean(condition), details);
+      }
+
+      const seededRandom = () => 0;
+      const initial = createInitialState(seededRandom);
+
+      assert("Initial score starts at zero", initial.score === 0);
+      assert("Initial food never spawns on snake", !initial.snake.some((part) => part.x === initial.food.x && part.y === initial.food.y));
+
+      const started = queueDirection(initial, "up");
+      const moved = tick(started, seededRandom);
+      assert("Movement updates head position", moved.snake[0].x === 7 && moved.snake[0].y === 7);
+      assert("Movement keeps snake length when not eating", moved.snake.length === 3);
+
+      const growthState = {
+        ...initial,
+        status: "running",
+        direction: "right",
+        queuedDirection: "right",
+        food: { x: 8, y: 8 },
+      };
+      const grown = tick(growthState, seededRandom);
+      assert("Eating food increases score", grown.score === 1);
+      assert("Eating food grows snake", grown.snake.length === 4);
+
+      const wallCollisionState = {
+        ...initial,
+        status: "running",
+        snake: [{ x: 15, y: 0 }, { x: 14, y: 0 }, { x: 13, y: 0 }],
+        direction: "right",
+        queuedDirection: "right",
+      };
+      const wallCollision = tick(wallCollisionState, seededRandom);
+      assert("Wall collision ends the game", wallCollision.status === "over");
+
+      const selfCollisionState = {
+        ...initial,
+        status: "running",
+        snake: [
+          { x: 3, y: 2 },
+          { x: 2, y: 2 },
+          { x: 2, y: 3 },
+          { x: 3, y: 3 },
+          { x: 4, y: 3 },
+          { x: 4, y: 2 },
+        ],
+        direction: "left",
+        queuedDirection: "down",
+        food: { x: 0, y: 0 },
+      };
+      const selfCollision = tick(selfCollisionState, seededRandom);
+      assert("Self collision ends the game", selfCollision.status === "over");
+
+      const freeCell = getRandomFreeCell(
+        2,
+        [
+          { x: 0, y: 0 },
+          { x: 1, y: 0 },
+          { x: 0, y: 1 },
+        ],
+        seededRandom
+      );
+      assert("Food placement finds an open cell", freeCell.x === 1 && freeCell.y === 1);
+    </script>
+  </body>
+</html>

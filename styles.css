@@ -1,0 +1,166 @@
+:root {
+  --bg: #f4efe6;
+  --panel: #fffaf2;
+  --border: #c9bca7;
+  --text: #2a241d;
+  --muted: #6c6256;
+  --snake: #35623d;
+  --snake-head: #1f4326;
+  --food: #bf4b37;
+  --cell: #efe5d6;
+  --button: #eadfcf;
+  --button-text: #322b22;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.panel {
+  width: min(100%, 560px);
+  background: var(--panel);
+  border: 2px solid var(--border);
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(42, 36, 29, 0.08);
+}
+
+.header,
+.meta,
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.eyebrow,
+.status p,
+.meta p,
+.footer p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+h1 {
+  margin: 4px 0 0;
+  font-size: 2rem;
+}
+
+.status {
+  text-align: right;
+}
+
+.status strong {
+  display: block;
+  font-size: 1.8rem;
+}
+
+.board-shell {
+  margin: 20px 0;
+  border: 2px solid var(--border);
+  background: #e7dccb;
+  padding: 10px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 2px;
+  background: var(--border);
+  touch-action: none;
+}
+
+.cell {
+  aspect-ratio: 1 / 1;
+  background: var(--cell);
+}
+
+.cell.snake {
+  background: var(--snake);
+}
+
+.cell.head {
+  background: var(--snake-head);
+}
+
+.cell.food {
+  background: var(--food);
+}
+
+button {
+  border: 1px solid var(--border);
+  background: var(--button);
+  color: var(--button-text);
+  padding: 10px 14px;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(0.98);
+}
+
+.controls {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  margin-bottom: 18px;
+}
+
+.controls-row {
+  display: flex;
+  gap: 10px;
+}
+
+.controls button {
+  min-width: 84px;
+}
+
+@media (max-width: 640px) {
+  .app {
+    padding: 14px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .header,
+  .meta,
+  .footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .status {
+    text-align: left;
+  }
+
+  .controls {
+    width: 100%;
+  }
+
+  .controls-row {
+    width: 100%;
+  }
+
+  .controls button {
+    flex: 1;
+  }
+}
