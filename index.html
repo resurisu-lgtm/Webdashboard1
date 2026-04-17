@@ -3,53 +3,405 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Snake</title>
+    <title>Supply Chain Dashboard</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <main class="app">
-      <section class="panel">
-        <div class="header">
-          <div>
-            <p class="eyebrow">Classic Arcade</p>
-            <h1>Snake</h1>
-          </div>
-          <div class="status">
-            <p>Score</p>
-            <strong id="score">0</strong>
-          </div>
-        </div>
+    <div class="dashboard-shell">
+      <aside class="sidebar" aria-label="Primary">
+        <button class="sidebar-toggle" type="button" aria-label="Collapse sidebar">
+          <span>&laquo;</span>
+        </button>
 
-        <div class="meta">
-          <p id="game-message">Use arrow keys or WASD to start.</p>
-          <button id="pause-button" type="button">Pause</button>
-        </div>
+        <nav class="sidebar-nav">
+          <button class="nav-icon active" type="button" aria-label="Home">
+            <span class="icon home"></span>
+          </button>
+          <button class="nav-icon" type="button" aria-label="Global">
+            <span class="icon globe"></span>
+          </button>
+          <button class="nav-icon" type="button" aria-label="Analytics">
+            <span class="icon chart"></span>
+          </button>
+          <button class="nav-icon" type="button" aria-label="Settings">
+            <span class="icon gear"></span>
+          </button>
+        </nav>
 
-        <div class="board-shell">
-          <div
-            id="board"
-            class="board"
-            role="grid"
-            aria-label="Snake game board"
-          ></div>
-        </div>
-
-        <div class="controls" aria-label="Touch controls">
-          <button data-direction="up" type="button" aria-label="Move up">Up</button>
-          <div class="controls-row">
-            <button data-direction="left" type="button" aria-label="Move left">Left</button>
-            <button data-direction="down" type="button" aria-label="Move down">Down</button>
-            <button data-direction="right" type="button" aria-label="Move right">Right</button>
+        <div class="sidebar-footer">
+          <button class="help-icon" type="button" aria-label="Help">?</button>
+          <div class="profile-card">
+            <div class="avatar">JD</div>
+            <span>JD</span>
           </div>
         </div>
+      </aside>
 
-        <div class="footer">
-          <button id="restart-button" type="button">Restart</button>
-          <p>Pause with Space. Restart after game over.</p>
-        </div>
-      </section>
-    </main>
+      <main class="dashboard">
+        <header class="topbar">
+          <div class="segmented-control" aria-label="Scenario selection">
+            <button class="segment-button" type="button">Greenfield</button>
+            <button class="segment-button active" type="button">Brownfield</button>
+          </div>
+        </header>
 
-    <script type="module" src="./src/app.js"></script>
+        <section class="content-grid">
+          <article class="card data-input-card">
+            <div class="card-header card-header-split">
+              <div>
+                <h2>Data Input</h2>
+                <p>Upload your existing network and demand data for brownfield analysis.</p>
+              </div>
+              <div class="card-actions">
+                <a href="/" class="text-action" onclick="return false;">Download Templates</a>
+                <button class="button primary" type="button">Validate Data</button>
+              </div>
+            </div>
+
+            <div class="subtabs">
+              <button class="subtab active" type="button">Core Data (Required)</button>
+              <button class="subtab" type="button">Optional</button>
+            </div>
+
+            <div class="upload-grid">
+              <section class="upload-card">
+                <div class="upload-card-top">
+                  <div class="file-badge excel">X</div>
+                  <div>
+                    <h3>Existing Network &amp; Demand</h3>
+                    <p>Facilities, Demand Points, and Current Flows<br />XLSX, CSV &bull; Max 50MB</p>
+                  </div>
+                </div>
+                <div class="file-row">
+                  <div class="file-status">
+                    <span class="status-dot success"></span>
+                    <strong>brownfield_network.xlsx</strong>
+                  </div>
+                  <a href="/" onclick="return false;">Replace</a>
+                </div>
+              </section>
+
+              <section class="upload-card">
+                <div class="upload-card-top">
+                  <div class="file-badge sheet">T</div>
+                  <div>
+                    <h3>Transport Rates</h3>
+                    <p>Mode, Cost per tonne-km, and Transit Days<br />XLSX, CSV &bull; Max 50MB</p>
+                  </div>
+                </div>
+                <div class="file-row">
+                  <div class="file-status">
+                    <span class="status-dot success"></span>
+                    <strong>transport_rates.xlsx</strong>
+                  </div>
+                  <a href="/" onclick="return false;">Replace</a>
+                </div>
+              </section>
+            </div>
+          </article>
+
+          <article class="card validation-card">
+            <div class="card-header card-header-split">
+              <div>
+                <h2>Data Validation</h2>
+                <p>Review and fix issues before running optimization.</p>
+              </div>
+              <span class="pill danger">17 Issues Found</span>
+            </div>
+
+            <div class="validation-progress">
+              <div class="progress-track">
+                <div class="progress-fill"></div>
+              </div>
+              <span>85% Valid</span>
+            </div>
+
+            <div class="issue-list">
+              <div class="issue-row">
+                <div class="issue-meta">
+                  <span class="issue-icon red">M</span>
+                  <div><strong>Missing Values</strong><span>Demand Points...</span></div>
+                </div>
+                <div class="issue-end"><strong>12</strong><span>&#709;</span></div>
+              </div>
+              <div class="issue-row">
+                <div class="issue-meta">
+                  <span class="issue-icon orange">D</span>
+                  <div><strong>Duplicate Entries</strong><span>Existing Facilities &bull; Facility ID</span></div>
+                </div>
+                <div class="issue-end"><strong>3</strong><span>&#709;</span></div>
+              </div>
+              <div class="issue-row">
+                <div class="issue-meta">
+                  <span class="issue-icon red">P</span>
+                  <div><strong>Invalid Locations</strong><span>Facilities (2) &bull; Candidate Sites (1)</span></div>
+                </div>
+                <div class="issue-end"><strong>2</strong><span>&#709;</span></div>
+              </div>
+              <div class="issue-row">
+                <div class="issue-meta">
+                  <span class="issue-icon yellow">L</span>
+                  <div><strong>Unmatched IDs</strong><span>Fiblos &bull; Facilities &bull; Transport Rates</span></div>
+                </div>
+                <div class="issue-end"><strong>4</strong><span>&#709;</span></div>
+              </div>
+              <div class="issue-row">
+                <div class="issue-meta">
+                  <span class="issue-icon purple">S</span>
+                  <div><strong>Capacity Violations</strong><span>Facilities Over Capacity</span></div>
+                </div>
+                <div class="issue-end"><strong>4</strong><span>&#709;</span></div>
+              </div>
+              <div class="issue-row">
+                <div class="issue-meta">
+                  <span class="issue-icon yellow">F</span>
+                  <div><strong>Flow Issues</strong><span>Negative or Zero Shipment Volumes</span></div>
+                </div>
+                <div class="issue-end"><strong>1</strong><span>&#709;</span></div>
+              </div>
+              <div class="issue-row">
+                <div class="issue-meta">
+                  <span class="issue-icon blue">C</span>
+                  <div><strong>Demand-Supply Mismatch</strong><span>Region: Midwest</span></div>
+                </div>
+                <div class="issue-end"><strong>1</strong><span>&#709;</span></div>
+              </div>
+              <div class="issue-row">
+                <div class="issue-meta">
+                  <span class="issue-icon gray">G</span>
+                  <div><strong>Disconnected Nodes</strong><span>Isolated Facilities or Demand Points</span></div>
+                </div>
+                <div class="issue-end"><strong>1</strong><span>&#709;</span></div>
+              </div>
+            </div>
+
+            <div class="card-footer split">
+              <a href="/" class="text-action" onclick="return false;">View Full Results</a>
+              <button class="button ghost" type="button">Fix Issues</button>
+            </div>
+          </article>
+
+          <article class="card config-card">
+            <div class="card-header">
+              <h2>Model Configuration</h2>
+              <p>Set the key parameters for optimization.</p>
+            </div>
+
+            <div class="config-grid">
+              <div class="config-column">
+                <label>
+                  <span>Optimization Goal</span>
+                  <div class="field select">Minimize Total Cost</div>
+                </label>
+                <div class="split-inputs">
+                  <label>
+                    <span>Planning Horizon</span>
+                    <div class="field small">0</div>
+                  </label>
+                  <label class="unit-label"><span>&nbsp;</span><div class="field unit">years</div></label>
+                </div>
+                <div class="split-inputs">
+                  <label>
+                    <span>Max Delivery Time</span>
+                    <div class="field small">5</div>
+                  </label>
+                  <label class="unit-label"><span>&nbsp;</span><div class="field unit">days</div></label>
+                </div>
+              </div>
+
+              <div class="config-column">
+                <label>
+                  <span>Facilities to Lock Open</span>
+                  <div class="field select multi">DC1 - Atlanta <span class="tag-close">&times;</span></div>
+                </label>
+                <label>
+                  <span>Facilities to Force Closed</span>
+                  <div class="field select placeholder">Facilities to Force Closed</div>
+                </label>
+              </div>
+
+              <div class="config-column">
+                <label>
+                  <span>Facilities to Force Closed</span>
+                  <div class="field select placeholder">Facilities to Force Closed</div>
+                </label>
+                <div class="switch-row">
+                  <span>Allow New Facility Additions</span>
+                  <button class="switch on" type="button" aria-label="Allow New Facility Additions">
+                    <span></span>
+                  </button>
+                </div>
+                <div class="dual-kpi">
+                  <label>
+                    <span>K-Value Min</span>
+                    <div class="field small">1</div>
+                  </label>
+                  <label>
+                    <span>K-Value Max</span>
+                    <div class="field small">5</div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="config-action">
+              <button class="button primary run-button" type="button">Run Optimization</button>
+            </div>
+          </article>
+
+          <article class="card summary-card">
+            <div class="card-header">
+              <h2>Solution Summary</h2>
+              <p>Preview of the optimized network configuration.</p>
+            </div>
+
+            <div class="filters">
+              <label>
+                <span>Region</span>
+                <div class="field select">All Regions</div>
+              </label>
+              <label>
+                <span>Status</span>
+                <div class="field select">All Status</div>
+              </label>
+              <a href="/" class="text-action reset-link" onclick="return false;">Reset Filters</a>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Facility</th>
+                    <th>Types</th>
+                    <th>Status</th>
+                    <th>Throughput</th>
+                    <th>Capacity</th>
+                    <th>Utilization</th>
+                    <th>Handling Cost</th>
+                    <th>Change vs. Current</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Atlanta</td>
+                    <td>Distribution Center</td>
+                    <td><span class="table-pill green">Keep Open</span></td>
+                    <td>45,000</td>
+                    <td>66,000</td>
+                    <td class="success-text">56.65%</td>
+                    <td>$1.85 / unit</td>
+                    <td>$1,220,000</td>
+                  </tr>
+                  <tr>
+                    <td>Chicago</td>
+                    <td>Distribution Center</td>
+                    <td><span class="table-pill red">Close</span></td>
+                    <td>0</td>
+                    <td>...</td>
+                    <td>...</td>
+                    <td>$1.85 / unit</td>
+                    <td class="error-text">-$980,000</td>
+                  </tr>
+                  <tr>
+                    <td>Dallas</td>
+                    <td>Distribution Center</td>
+                    <td><span class="table-pill gray">Locked Closed</span></td>
+                    <td>38,200</td>
+                    <td>60,000</td>
+                    <td class="warning-text">68.37%</td>
+                    <td>$2.10 / unit</td>
+                    <td>$0</td>
+                  </tr>
+                  <tr>
+                    <td>Phoenix</td>
+                    <td>Distribution Center</td>
+                    <td><span class="table-pill blue">New Facility</span></td>
+                    <td>52,200</td>
+                    <td>40,000</td>
+                    <td>66.37%</td>
+                    <td>$2.00 / unit</td>
+                    <td class="success-text">+$980,000</td>
+                  </tr>
+                  <tr>
+                    <td>New York</td>
+                    <td>Distribution Center</td>
+                    <td><span class="table-pill green">Keep Open</span></td>
+                    <td>52,100</td>
+                    <td>70,000</td>
+                    <td class="success-text">74.43%</td>
+                    <td>$2.00 / unit</td>
+                    <td class="error-text">-$65,000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="card-footer split">
+              <span>Showing 10 of 15 facilities</span>
+              <a href="/" class="text-action" onclick="return false;">View Full Results</a>
+            </div>
+          </article>
+
+          <article class="card network-card">
+            <div class="card-header card-header-split">
+              <div>
+                <h2>Network View</h2>
+                <p>Visual representation of the optimized supply chain network.</p>
+              </div>
+              <div class="mini-toggle">
+                <button class="mini-segment active" type="button">Cost View</button>
+                <button class="mini-segment" type="button">Flow View</button>
+              </div>
+            </div>
+
+            <div class="network-map">
+              <div class="map-surface">
+                <div class="lane solid lane-a"></div>
+                <div class="lane solid lane-b"></div>
+                <div class="lane solid lane-c"></div>
+                <div class="lane solid lane-d"></div>
+                <div class="lane dashed lane-e"></div>
+                <div class="lane dashed lane-f"></div>
+
+                <span class="node facility existing west"></span>
+                <span class="node facility existing central"></span>
+                <span class="node facility existing midwest"></span>
+                <span class="node facility new phoenix"></span>
+                <span class="node facility existing south"></span>
+                <span class="node facility existing east"></span>
+
+                <span class="node demand demand-west"></span>
+                <span class="node demand demand-north"></span>
+                <span class="node demand demand-east"></span>
+
+                <div class="map-legend">
+                  <span><i class="legend-dot blue"></i>Existing Facility</span>
+                  <span><i class="legend-dot green"></i>New Facility</span>
+                  <span><i class="legend-line solid"></i>Active Lane</span>
+                  <span><i class="legend-line dashed"></i>Reduced Lanes</span>
+                  <span><i class="legend-dot red"></i>Customer Demand</span>
+                </div>
+
+                <div class="tooltip-card">
+                  <strong>DC3 - Phoenix</strong>
+                  <span>Status: New Facility</span>
+                  <span>Savings: $980k</span>
+                  <span>Throughput: 38,200</span>
+                </div>
+
+                <div class="zoom-controls">
+                  <button type="button">+</button>
+                  <button type="button">-</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-footer">
+              <button class="button ghost go-button" type="button">Go to Network View</button>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
   </body>
 </html>
